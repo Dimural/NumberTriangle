@@ -111,18 +111,38 @@ public class NumberTriangle {
 
 
         // TODO define any variables that you want to use to store things
-
-        // will need to return the top of the NumberTriangle,
-        // so might want a variable for that.
+        NumberTriangle[] prevRow = null;
         NumberTriangle top = null;
 
         String line = br.readLine();
         while (line != null) {
-
-            // remove when done; this line is included so running starter code prints the contents of the file
             System.out.println(line);
 
             // TODO process the line
+            String trimmed = line.trim();
+            if (!trimmed.isEmpty()) {
+                String[] parts = trimmed.split("\\s+");
+                NumberTriangle[] currRow = new NumberTriangle[parts.length];
+                for (int i = 0; i < parts.length; i++) {
+                    currRow[i] = new NumberTriangle(Integer.parseInt(parts[i]));
+                }
+
+                if (top == null) {
+                    top = currRow[0];
+                }
+
+                if (prevRow != null) {
+                    if (currRow.length != prevRow.length + 1) {
+                        throw new IOException("Invalid triangle: each row must have exactly one more element than the previous row.");
+                    }
+                    for (int j = 0; j < prevRow.length; j++) {
+                        prevRow[j].setLeft(currRow[j]);
+                        prevRow[j].setRight(currRow[j + 1]);
+                    }
+                }
+
+                prevRow = currRow;
+            }
 
             //read the next line
             line = br.readLine();
